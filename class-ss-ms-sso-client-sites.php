@@ -99,12 +99,19 @@ class SS_MS_SSO_Client_Sites {
 		$client_configs = static::get_clients();
 
 		$overrides = array(
-			'client_id'         => $client_id,
-			'client_secret'     => $client_configs[ $client_id ]['secret'] ?? '',
-			'endpoint_login'    => $hub_site_url . '/wp-json/openid-connect/authorize',
-			'endpoint_userinfo' => $hub_site_url . '/wp-json/openid-connect/userinfo',
-			'endpoint_token'    => $hub_site_url . '/wp-json/openid-connect/token',
-			'endpoint_jwks'     => $hub_site_url . '/.well-known/jwks.json',
+			'client_id'             => $client_id,
+			'client_secret'         => $client_configs[ $client_id ]['secret'] ?? '',
+			'endpoint_login'        => $hub_site_url . '/wp-json/openid-connect/authorize',
+			'endpoint_userinfo'     => $hub_site_url . '/wp-json/openid-connect/userinfo',
+			'endpoint_token'        => $hub_site_url . '/wp-json/openid-connect/token',
+			'endpoint_jwks'         => $hub_site_url . '/.well-known/jwks.json',
+			/*
+			 * Multisite shares one users table, so the hub's email claim always
+			 * points at the same WP_User row. Link by email (which the hub marks
+			 * as verified) and never by unverified email or user name.
+			 */
+			'link_existing_users'   => '1',
+			'link_unverified_users' => '0',
 		);
 		if ( empty( $settings['scope'] ) ) {
 			$overrides['scope'] = 'openid profile email';
